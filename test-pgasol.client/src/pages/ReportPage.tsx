@@ -138,7 +138,7 @@ export function ReportPage() {
             </div>
             <div>
               <h1 className="text-xl font-bold">Spending Report</h1>
-              <p className="text-muted-foreground text-sm">Export data Spending</p>
+              <p className="text-muted-foreground text-sm">Report from 2020 and forward</p>
             </div>
           </div>
 
