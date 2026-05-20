@@ -36,12 +36,22 @@ export function DepartmentsPage() {
 
   const createMutation = useMutation({
     mutationFn: (data: typeof emptyForm) => api.post('/departments', data),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['departments'] }); closeForm(); },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['departments'] });
+      qc.invalidateQueries({ queryKey: ['employees'] });
+      closeForm();
+    },
   });
 
   const updateMutation = useMutation({
     mutationFn: (data: typeof emptyForm) => api.put(`/departments/${editTarget!.departmentId}`, data),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['departments'] }); closeForm(); },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['departments'] });
+      qc.invalidateQueries({ queryKey: ['employees'] });
+      qc.invalidateQueries({ queryKey: ['combined'] });
+      qc.invalidateQueries({ queryKey: ['report'] });
+      closeForm();
+    },
     onError: (err: { response?: { status: number } }) => {
       if (err.response?.status === 403) setAccessDenied(true);
     },
@@ -49,7 +59,15 @@ export function DepartmentsPage() {
 
   const deleteMutation = useMutation({
     mutationFn: (id: number) => api.delete(`/departments/${id}`),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['departments'] }); setDeleteTarget(null); },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['departments'] });
+      qc.invalidateQueries({ queryKey: ['employees'] });
+      qc.invalidateQueries({ queryKey: ['spendings'] });
+      qc.invalidateQueries({ queryKey: ['combined'] });
+      qc.invalidateQueries({ queryKey: ['report'] });
+      qc.invalidateQueries({ queryKey: ['employees-count'] });
+      setDeleteTarget(null);
+    },
     onError: (err: { response?: { status: number } }) => {
       if (err.response?.status === 403) { setDeleteTarget(null); setAccessDenied(true); }
     },
