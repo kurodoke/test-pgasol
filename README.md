@@ -143,22 +143,22 @@ Buka browser dan akses: **http://localhost:5173**
 
 #### Soal 1. Membuat Tabel
 
-![Soal 1](database\query_create_table.PNG)
+![Soal 1](database/query_create_table.PNG)
 
 #### Soal 2. Menampilkan Isi Data
 
-![Soal 2a](database\query_select_departements.PNG)
-![Soal 2b](database\query_select_employees.PNG)
-![Soal 2c](database\query_select_spendings.PNG)
+![Soal 2a](database/query_select_departements.PNG)
+![Soal 2b](database/query_select_employees.PNG)
+![Soal 2c](database/query_select_spendings.PNG)
 
 #### Soal 3. Menampilkan Data Gabungan (Join)
 
-![Soal 3](database\query_select_join.PNG)
+![Soal 3](database/query_select_join.PNG)
 
 #### Soal 4. Menampilkan Data Gabungan (Join) dengan Pengurutan
 
-![Soal 4](database\query_select_join_asc.PNG)
+![Soal 4](database/query_select_join_asc.PNG)
 
 #### Soal 4. Menampilkan Data dengan Filter Tahun 2020 - 2025
 
-![Soal 4](database\query_filter.PNG)
+![Soal 4](database/query_filter.PNG)
